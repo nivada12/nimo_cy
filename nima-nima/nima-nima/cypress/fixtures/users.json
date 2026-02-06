@@ -1,0 +1,10 @@
+{
+  "valid": {
+    "email": "foril16455@mytaemin.com",
+    "password": "securePassword123"
+  },
+  "invalid": {
+    "email": "foril16455@mytaemin.com",
+    "password": "wrongPassword"
+  }
+}

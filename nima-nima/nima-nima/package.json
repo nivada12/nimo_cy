@@ -1,0 +1,17 @@
+{
+  "name": "amz",
+  "version": "1.0.0",
+  "scripts": {
+    "cy:open": "cypress open",
+    "cy:run": "cypress run",
+    "test": "cypress run",
+    "test:report": "mkdir -p cypress/results/reports && cypress run || true && npx mochawesome-merge cypress/results/reports/*.json > cypress/results/combined-report.json && npx marge cypress/results/combined-report.json -o cypress/results/final-report --reportFilename combined-report --inline",
+    "open:report": "start cypress/results/final-report/combined-report.html"
+  },
+  "devDependencies": {
+    "cypress": "^14.5.2",
+    "mochawesome": "^7.1.3",
+    "mochawesome-merge": "^4.4.1", 
+    "mochawesome-report-generator": "^6.2.0"
+  }
+}

@@ -1,0 +1,32 @@
+stages:
+  - test
+
+variables:
+  CYPRESS_CACHE_FOLDER: "$CI_PROJECT_DIR/.cache/Cypress"
+  NODE_VERSION: "16"
+
+image: cypress/base:${NODE_VERSION}
+
+cache:
+  key: ${CI_COMMIT_REF_SLUG}
+  paths:
+    - node_modules/
+    - .cache/Cypress
+
+cypress-test:
+  stage: test
+  before_script:
+    - mkdir -p cypress/results/reports
+  script:
+    - npm ci
+    - npm run test:report
+  artifacts:
+    when: always
+    paths:
+      - cypress/results/final-report/combined-report.html
+      - cypress/results/screenshots/
+      - cypress/results/videos/
+    expire_in: 1 week
+  retry:
+    max: 1
+    when: script_failure

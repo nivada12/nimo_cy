@@ -1,0 +1,133 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 2,
+    "passes": 0,
+    "pending": 0,
+    "failures": 2,
+    "start": "2025-07-16T15:16:49.240Z",
+    "end": "2025-07-16T15:17:29.137Z",
+    "duration": 39897,
+    "testsRegistered": 2,
+    "passPercent": 0,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "df17964e-d0ec-43ff-a9bd-1597551e6a1d",
+      "title": "",
+      "fullFile": "cypress\\e2e\\ui\\auth\\login.spec.cy.js",
+      "file": "cypress\\e2e\\ui\\auth\\login.spec.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "016b195d-447c-491f-9db1-a53cfc0278ee",
+          "title": "Amazon Login",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "should login with valid credentials",
+              "fullTitle": "Amazon Login should login with valid credentials",
+              "timedOut": null,
+              "duration": 22019,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "cy.fixture('users').then(users => {\n  cy.get('#ap_email_login', {\n    timeout: 10000\n  }).should('be.visible').type(users.valid.email);\n  cy.get('.a-button-input').click();\n  cy.get('#ap_password', {\n    timeout: 10000\n  }).should('be.visible').type(users.valid.password);\n  cy.get('#signInSubmit').click();\n  cy.get('#nav-link-accountList-nav-line-1').should('contain', 'Bonjour');\n});",
+              "err": {
+                "message": "AssertionError: Timed out retrying after 10000ms: Expected to find element: `#ap_password`, but never found it.",
+                "estack": "AssertionError: Timed out retrying after 10000ms: Expected to find element: `#ap_password`, but never found it.\n    at Context.eval (webpack://amz/./cypress/e2e/ui/auth/login.spec.cy.js:12:49)\n    at getRet (https://www.amazon.com/__cypress/runner/cypress_runner.js:120949:20)\n    at tryCatcher (https://www.amazon.com/__cypress/runner/cypress_runner.js:1777:23)\n    at Promise.attempt.Promise.try (https://www.amazon.com/__cypress/runner/cypress_runner.js:4285:29)\n    at Context.thenFn (https://www.amazon.com/__cypress/runner/cypress_runner.js:120960:66)\n    at Context.then (https://www.amazon.com/__cypress/runner/cypress_runner.js:121211:21)\n    at wrapped (https://www.amazon.com/__cypress/runner/cypress_runner.js:141532:19)",
+                "diff": null
+              },
+              "uuid": "cc745e6b-8db9-455f-9075-ea9218602ad9",
+              "parentUUID": "016b195d-447c-491f-9db1-a53cfc0278ee",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "should show error with invalid password",
+              "fullTitle": "Amazon Login should show error with invalid password",
+              "timedOut": null,
+              "duration": 17710,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "cy.fixture('users').then(users => {\n  cy.get('#ap_email_login', {\n    timeout: 10000\n  }).should('be.visible').type(users.invalid.email);\n  cy.get('.a-button-input').click();\n  cy.get('#ap_password', {\n    timeout: 10000\n  }).should('be.visible').type(users.invalid.password);\n  cy.get('#signInSubmit').click();\n  // Attendre l'apparition d'une erreur quelconque\n  cy.get('#invalid-email-alert > .a-box-inner > .a-alert-content', {\n    timeout: 10000\n  }).should('be.visible').and('contain.text', 'Invalid email address'); // adapter selon le message exact\n});",
+              "err": {
+                "message": "AssertionError: Timed out retrying after 10000ms: Expected to find element: `#ap_password`, but never found it.",
+                "estack": "AssertionError: Timed out retrying after 10000ms: Expected to find element: `#ap_password`, but never found it.\n    at Context.eval (webpack://amz/./cypress/e2e/ui/auth/login.spec.cy.js:23:49)\n    at getRet (https://www.amazon.com/__cypress/runner/cypress_runner.js:120949:20)\n    at tryCatcher (https://www.amazon.com/__cypress/runner/cypress_runner.js:1777:23)\n    at Promise.attempt.Promise.try (https://www.amazon.com/__cypress/runner/cypress_runner.js:4285:29)\n    at Context.thenFn (https://www.amazon.com/__cypress/runner/cypress_runner.js:120960:66)\n    at Context.then (https://www.amazon.com/__cypress/runner/cypress_runner.js:121211:21)\n    at wrapped (https://www.amazon.com/__cypress/runner/cypress_runner.js:141532:19)",
+                "diff": null
+              },
+              "uuid": "5c126cfe-e958-420b-80a2-e1ea04913584",
+              "parentUUID": "016b195d-447c-491f-9db1-a53cfc0278ee",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [],
+          "failures": [
+            "cc745e6b-8db9-455f-9075-ea9218602ad9",
+            "5c126cfe-e958-420b-80a2-e1ea04913584"
+          ],
+          "pending": [],
+          "skipped": [],
+          "duration": 39729,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.3"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "cypress/results/reports",
+        "overwrite": false,
+        "html": true,
+        "json": true,
+        "timestamp": "mmddyyyy_HHMMss"
+      },
+      "version": "6.2.0"
+    }
+  }
+}
